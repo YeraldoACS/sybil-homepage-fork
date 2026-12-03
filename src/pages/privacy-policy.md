@@ -209,7 +209,7 @@ We also may need to share your personal information in the following situations:
 
 In Short: We may use cookies and other tracking technologies to collect and store your information.
 
-We may use cookies and similar tracking technologies (like web beacons and pixels) to access or store information. Specific information about how we use such technologies and how you can refuse certain cookies is set out in our Cookie Notice.
+We may use cookies and similar tracking technologies (like web beacons and pixels) to access or store information. On this website we use Google Analytics cookies to understand how visitors use the site. They are set only if you accept them in the cookie banner, and you can change your choice at any time using the "Cookie settings" link at the bottom of every page.
 
 ## 5. HOW LONG DO WE KEEP YOUR INFORMATION?
 
