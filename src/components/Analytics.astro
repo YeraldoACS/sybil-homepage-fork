@@ -1,6 +1,6 @@
 ---
-// Analytics + the opt-in cookie card. Renders NOTHING unless the build sets a valid PUBLIC_GTM_CONTAINER_ID
-// (GTM-XXXXXXX) or PUBLIC_GA_MEASUREMENT_ID (G-XXXXXXX); GTM wins when both are set, so only one ever loads.
+// Analytics + the opt-in cookie card. Renders NOTHING unless this build's environment (src/config/environments.ts)
+// holds a valid GTM container id or GA4 measurement id; GTM wins when both are set, so only one ever loads.
 // No Google script is requested until the visitor clicks Accept.
 // Logic: src/lib/analytics/{consent,controller,gtm,ga4}.ts. Activation: docs/GTM-ACTIVATION-CHECKLIST.md.
 import { analyticsSetup } from "../lib/analytics/setup";

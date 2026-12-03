@@ -6,7 +6,7 @@
 // read-only feed (no names or comments), cached for 12 hours: GET <appUrl>/api/public-course-ratings.
 //
 // The line is rendered hidden and filled in the browser, so the stars stay current without rebuilding the site.
-// If the course has no SDL id (sdlStorefrontIds), the feed has no entry for it, or the feed cannot be reached, the
+// If the course has no SDL id (src/config/environments.ts), the feed has no entry for it, or the feed cannot be reached, the
 // line stays hidden and the card looks exactly as before. Stars use the same drawing and colour as Testimonials.
 import type { Product } from "../content/courses";
 import { sdlCourseId } from "../content/courses";

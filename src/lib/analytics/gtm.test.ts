@@ -23,20 +23,20 @@ test("parseContainerId accepts only GTM container ids", () => {
 });
 
 test("only one analytics path: GTM wins over direct GA4 when both are set", () => {
-  assert.deepEqual(resolveAnalytics({ gtmId: "GTM-N5B8B2ZC", gaId: "G-J8BGPNBPW3", preview: false }), { provider: "gtm", id: "GTM-N5B8B2ZC" });
-  assert.deepEqual(resolveAnalytics({ gtmId: "GTM-N5B8B2ZC", gaId: undefined, preview: false }), { provider: "gtm", id: "GTM-N5B8B2ZC" });
+  assert.deepEqual(resolveAnalytics({ gtmId: "GTM-N5B8B2ZC", gaId: "G-J8BGPNBPW3" }), { provider: "gtm", id: "GTM-N5B8B2ZC" });
+  assert.deepEqual(resolveAnalytics({ gtmId: "GTM-N5B8B2ZC", gaId: undefined }), { provider: "gtm", id: "GTM-N5B8B2ZC" });
 });
 
 test("only the GA4 id set: the existing direct GA4 path is kept", () => {
-  assert.deepEqual(resolveAnalytics({ gtmId: undefined, gaId: "G-J8BGPNBPW3", preview: false }), { provider: "ga4", id: "G-J8BGPNBPW3" });
+  assert.deepEqual(resolveAnalytics({ gtmId: undefined, gaId: "G-J8BGPNBPW3" }), { provider: "ga4", id: "G-J8BGPNBPW3" });
   // An invalid GTM id counts as unset, so it cannot switch GA4 off by accident.
-  assert.deepEqual(resolveAnalytics({ gtmId: "not-a-container", gaId: "G-J8BGPNBPW3", preview: false }), { provider: "ga4", id: "G-J8BGPNBPW3" });
+  assert.deepEqual(resolveAnalytics({ gtmId: "not-a-container", gaId: "G-J8BGPNBPW3" }), { provider: "ga4", id: "G-J8BGPNBPW3" });
 });
 
-test("nothing configured, invalid ids, or a preview build: no analytics at all", () => {
-  assert.equal(resolveAnalytics({ gtmId: undefined, gaId: undefined, preview: false }), null);
-  assert.equal(resolveAnalytics({ gtmId: "GTM-", gaId: "UA-1-1", preview: false }), null);
-  assert.equal(resolveAnalytics({ gtmId: "GTM-N5B8B2ZC", gaId: "G-J8BGPNBPW3", preview: true }), null);
+test("nothing configured or invalid ids: no analytics at all", () => {
+  assert.equal(resolveAnalytics({ gtmId: undefined, gaId: undefined }), null);
+  assert.equal(resolveAnalytics({ gtmId: null, gaId: null }), null);
+  assert.equal(resolveAnalytics({ gtmId: "GTM-", gaId: "UA-1-1" }), null);
 });
 
 test("startGtm loads gtm.js once, async, with consent defaults set before the container", () => {

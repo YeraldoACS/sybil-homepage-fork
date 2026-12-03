@@ -1,0 +1,12 @@
+{
+  "projects": {
+    "production": "sybil-digital-learning-91744"
+  },
+  "targets": {
+    "sybil-digital-learning-91744": {
+      "hosting": {
+        "homepage": ["sybil-digital-learning-www"]
+      }
+    }
+  }
+}

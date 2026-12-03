@@ -13,6 +13,9 @@ yarn-error.log*
 pnpm-debug.log*
 
 
+# Firebase CLI cache
+.firebase/
+
 # environment variables
 .env
 .env.production

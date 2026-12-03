@@ -3,7 +3,8 @@
 GA4 code ships **dormant**. **GA4 activation requires operator/client consent-policy decision.**
 
 > **Update (GTM + consent card):** the site now has an opt-in cookie card; gtag.js loads only after Accept.
-> If `PUBLIC_GTM_CONTAINER_ID` is set, this direct GA4 path does not load at all; follow
+> Ids now live per environment in `src/config/environments.ts` (not env vars): staging uses this direct GA4 path
+> with SDL staging's property `G-G9FPSML9BH`; production uses GTM, so this path does not load there — follow
 > `docs/GTM-ACTIVATION-CHECKLIST.md` instead. The consent gate below is met by the card; the rest still applies
 > when using this path.
 

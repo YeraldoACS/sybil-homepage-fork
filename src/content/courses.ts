@@ -11,6 +11,7 @@
 // price, access term, payment and entitlement have been tested end to end.
 import { withBase } from "../lib/base";
 import { site } from "./homepage";
+import { siteEnv } from "../config/site-env";
 
 export type InstructorId = "karen-brown" | "sam-einstein";
 
@@ -275,20 +276,10 @@ export const enrollInquiryHref = (p: Pick<Product, "slug">) =>
 // computes a price; it only links into the SDL course catalog, which opens on the product:
 //   /catalog?course=<SDL Course id>   (the buyer adds it to the cart there)
 //   /catalog?bundle=<SDL bundle id>   (the bundle view with "Add bundle to cart")
-// Fill each id from SDL Admin › Catalog (PRODUCTION ids). An empty id keeps the existing inquiry route, so nothing
-// changes for a product until its id is set. The question bank is sold as the Quiz App add-on inside the SDL cart
-// (no deep link), so it keeps the inquiry route.
-export const sdlStorefrontIds: Record<string, string> = {
-  "radiography-physics": "",
-  "mammography-physics": "",
-  "fluoroscopy-physics": "",
-  "ct-physics": "",
-  "nuclear-medicine": "",
-  "radiation-biology-safety-dose": "",
-  "ultrasound-physics": "",
-  "mri-basic-physics": "",
-  "radiology-physics-course-bundle": "",
-};
+// The ids live per environment in src/config/environments.ts (staging and production SDL ids differ). An empty id
+// keeps the existing inquiry route, so nothing changes for a product until its id is set. The question bank is sold
+// as the Quiz App add-on inside the SDL cart (no deep link), so it keeps the inquiry route.
+export const sdlStorefrontIds: Record<string, string> = siteEnv.storefrontIds;
 
 const SDL_ID = /^[A-Za-z0-9_-]{1,128}$/;
 

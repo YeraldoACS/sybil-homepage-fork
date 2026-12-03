@@ -25,15 +25,15 @@ interface Props {
 const { title, description = site.description, noindex = false, jsonLd, promo = "general", promoProduct } = Astro.props;
 
 // Canonicals always name the production domain. The GitHub Pages build is a
-// review copy under a subpath, so it is never indexed.
+// staging site under a subpath, so it is never indexed.
 const isPreviewBuild = base !== "/";
 const pathNoBase = isPreviewBuild ? Astro.url.pathname.slice(base.replace(/\/$/, "").length) || "/" : Astro.url.pathname;
 const canonicalURL = new URL(pathNoBase, site.url);
 const robots = noindex || isPreviewBuild ? "noindex, nofollow" : null;
 const fullTitle = `${title} | ${site.name}`;
 
-// Analytics ships dormant: nothing renders until PUBLIC_GTM_CONTAINER_ID (or PUBLIC_GA_MEASUREMENT_ID) is set
-// at build time, and even then no Google script loads until the visitor accepts the cookie card
+// Analytics comes from this build's environment (src/config/environments.ts): staging → SDL staging's GA4
+// property, production → the PM's GTM container. No Google script loads until the visitor accepts the cookie card
 // (docs/GTM-ACTIVATION-CHECKLIST.md).
 ---
 
