@@ -17,15 +17,18 @@ but has never been deployed.
 
 ## 3. Fill the production SDL product ids
 - `src/config/environments.ts` → `production.storefrontIds`.
-- The course ids are the same as in staging (SDL lane-4, 2026-12-03). The bundle
-  `radiology-physics-course-bundle` must first exist in the **production** SDL catalog with that id.
+- The course ids are the same as in staging (SDL lane-4, 2026-12-03).
+- The bundle: after SDL's next production release, the client creates bundles themselves in Admin › Catalog
+  (requested: "All Courses Bundle", $640 for 6 months, Quiz App included). Use the id **they** create; it may
+  differ from staging's `radiology-physics-course-bundle`. ★
 - Without ids, the buy buttons keep "Ask about enrollment" and no stars show.
 
 ## 4. Settle analytics and privacy ★ (`docs/GTM-ACTIVATION-CHECKLIST.md`)
-- [ ] Is the GA4 property linked to Google Ads? (GA4 Admin → Product links.) This decides option A (current) or B
-      for the cookie card (`CONSENT_POLICY` in `src/lib/analytics/consent.ts`).
-- [ ] Privacy policy (client's legal text): it refers to a "Cookie Notice" that doesn't exist, and doesn't mention
-      the "Cookie settings" link.
+- [x] Google Ads link: **none** (checked in GA4 Admin → Product links, 2026-12-03), and Google signals is off. The
+      cookie card stays on option A (analytics only). Re-check if anyone links Google Ads later.
+- [ ] Privacy policy (client's legal text): section 4 refers to a "Cookie Notice" that doesn't exist. A replacement
+      sentence (Google Analytics cookies, "Cookie settings" link) is ready on branch `docs/privacy-cookie-sentence`,
+      waiting for the client to approve it or review it first. Asked 2026-12-03.
 - [ ] The GTM container holds analytics tags only. Any ad tag needs new card wording first.
 
 ## 5. Deploy production and review it before the domain moves
@@ -38,8 +41,13 @@ but has never been deployed.
         DebugView.
 
 ## 6. Check what WordPress does today that the new site doesn't ★
-- **WooCommerce:** existing orders, customer accounts and anything still sold on WordPress must move to the SDL
-  storefront first.
+- **WooCommerce:** it still sells. Stop sales and handle open orders and customer accounts first. (The 6 legacy
+  self-pay buyers were already moved to SDL production on 2026-12-03.)
+- **Quiz App logins:** the legacy Quiz users enter the Quiz App through WordPress links, and Quiz Admin login goes
+  through WordPress. A replacement way in must exist before the switch (Quiz/SDL sessions).
+- **Email:** WordPress sends WooCommerce emails, contact-form mail and the Quiz "Report an issue" mail through its
+  mailer (likely SendGrid). Those stop with WordPress; SendGrid can be cancelled only after the Quiz App sends
+  through Resend and WordPress no longer sends.
 - **Old links:** `/contact-us/`, `/login/`, `/my-account/` and the old course URLs have stand-in pages here. Check
   every other WordPress page that the Quiz app, emails or other sites link to; add redirects for the ones that
   matter.
