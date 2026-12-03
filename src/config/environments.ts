@@ -54,8 +54,19 @@ export const ENVIRONMENTS: Record<SiteEnvName, SiteEnvironment> = {
     appUrl: "https://sybil-digital-staging.web.app",
     // SDL staging's own GA4 property (same id as the platform's .env.staging). Never the production property.
     analytics: { gtmContainerId: null, gaMeasurementId: "G-G9FPSML9BH" },
-    // TODO(lane-4): fill from SDL staging Admin › Catalog once the real courses are backfilled there.
-    storefrontIds: emptyIds(),
+    // SDL staging catalog (backfilled by SDL lane-4, 2026-12-03). The course ids match production; the bundle id was
+    // created in staging with a fixed, readable id so production can reuse it. Staging prices are placeholders.
+    storefrontIds: {
+      "radiography-physics": "llms-course-269352",
+      "mammography-physics": "llms-course-269705",
+      "fluoroscopy-physics": "llms-course-269309",
+      "ct-physics": "llms-course-269753",
+      "nuclear-medicine": "llms-course-269895",
+      "radiation-biology-safety-dose": "llms-course-269957",
+      "ultrasound-physics": "llms-course-269979",
+      "mri-basic-physics": "llms-course-270172",
+      "radiology-physics-course-bundle": "radiology-physics-course-bundle",
+    },
   },
   production: {
     name: "production",
