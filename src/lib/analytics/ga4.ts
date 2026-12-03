@@ -9,7 +9,7 @@
  * Scope: `page_view` only. No custom events, no `user_id`, no identity, no form or search values,
  * no custom dimensions. Google signals and ad personalization are off; ad consent types are denied.
  *
- * Activation: dormant unless `PUBLIC_GA_MEASUREMENT_ID` holds a valid GA4 id (`G-XXXXXXX`) at
+ * Activation: dormant unless this build's environment (src/config/environments.ts) holds a valid GA4 id (`G-XXXXXXX`) at
  * build time. With no (or an invalid) id, BaseLayout renders no analytics script at all — gtag.js
  * is never requested and nothing is sent. There is no consent mechanism on this site today, so
  * setting the id IS the activation decision and requires the operator/client consent-policy

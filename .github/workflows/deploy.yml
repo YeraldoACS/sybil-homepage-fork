@@ -1,4 +1,6 @@
 name: Deploy to GitHub Pages
+# The GitHub Pages site is the STAGING homepage: it links to SDL staging and uses the staging GA4 property
+# (src/config/environments.ts). Production is deployed to Firebase Hosting separately (README › Deploy).
 
 on:
   push:
@@ -9,6 +11,9 @@ permissions:
   contents: read
   pages: write
   id-token: write
+
+env:
+  PUBLIC_SITE_ENV: staging
 
 concurrency:
   group: "pages"

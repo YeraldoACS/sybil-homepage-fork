@@ -4,15 +4,17 @@
 // programs, taught by a medical physicist. Items still pending are marked
 // TODO(karen).
 import { withBase } from "../lib/base";
+import { siteEnv } from "../config/site-env";
 
 export const site = {
   name: "Sybil Digital Learning",
   // TODO(karen): confirm production domain (currently sybildigitallearning.com)
   url: "https://sybildigitallearning.com",
-  // The learning platform (sdl-platform). Its routes — /login, /dashboard,
+  // The learning platform (sdl-platform) of this build's environment: SDL staging for the GitHub Pages (staging)
+  // build, the live app for production (src/config/environments.ts). Its routes — /login, /dashboard,
   // /profile — were checked against the platform's router; "/" sends a
   // signed-in user to their role's home (learner, director, admin).
-  appUrl: "https://app.sybildigitallearning.com",
+  appUrl: siteEnv.appUrl,
   description:
     "On-demand radiology physics courses for residents and residency programs, covering the physics on the ABR Core Exam.",
 };

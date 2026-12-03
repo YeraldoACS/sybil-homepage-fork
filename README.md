@@ -51,21 +51,40 @@ every pending item.
 | `npm run preview`   | Preview the production build locally         |
 | `npm test`          | Unit tests (Node's built-in runner; Node ≥ 22.18) |
 
-## Analytics (GTM or GA4, opt-in)
+## Environments: staging and production
 
-Dormant by default. Two build-time options (see `.env.example`); **set only one**:
+| | Staging | Production (not live yet) |
+|---|---|---|
+| URL | https://alphacrewdev.github.io/sybil-homepage/ | https://sybildigitallearning.com |
+| Host | GitHub Pages, on every push to `master` | Firebase Hosting, project `sybil-digital-learning-91744` |
+| SDL app | https://sybil-digital-staging.web.app | https://app.sybildigitallearning.com |
+| Analytics | direct GA4, staging property `G-G9FPSML9BH` | GTM container `GTM-N5B8B2ZC` (carries GA4 `G-J8BGPNBPW3`) |
+| Search engines | `noindex` | indexed |
 
-- `PUBLIC_GTM_CONTAINER_ID=GTM-XXXXXXX` loads the PM's Google Tag Manager container, which already
-  carries the GA4 tag. When it is set, the direct GA4 path below does **not** load, so visits are never
-  counted twice. See `docs/GTM-ACTIVATION-CHECKLIST.md`.
-- `PUBLIC_GA_MEASUREMENT_ID=G-XXXXXXX` (used only without a GTM id) sends a privacy-safe `page_view`
-  per page (path and title only). See `docs/GA4-ACTIVATION-CHECKLIST.md`.
+Everything that differs lives in `src/config/environments.ts`: the SDL app address (login, catalog, cart,
+buy buttons, the course-ratings feed), the SDL product ids (staging and production ids differ), and the
+analytics ids. `PUBLIC_SITE_ENV` picks one (`.env.example`). `npm run build:staging` / `npm run build:prod`
+build for one environment and fail if the output contains a value from the other one; a production build
+under the Pages subpath is refused.
 
-Either way, a cookie card asks first and no Google script loads until the visitor clicks Accept;
-"Cookie settings" in the footer changes the choice. Preview builds never load analytics.
+## Analytics (opt-in)
+
+Each environment loads exactly one analytics path: GTM when it has a container id (the container already
+carries the GA4 tag, so direct GA4 never loads alongside it), otherwise direct GA4 (a privacy-safe `page_view`
+per page). A cookie card asks first and no Google script loads until the visitor clicks Accept; "Cookie
+settings" in the footer changes the choice. Production activation: `docs/GTM-ACTIVATION-CHECKLIST.md`.
 
 ## Deploy
 
-Recommended: Firebase Hosting, same project as the authenticated app
-(multi-site config) — avoids the current Namecheap/Firebase DNS split.
-Not yet configured in this repo.
+**Staging** deploys itself: every push to `master` runs `.github/workflows/deploy.yml` (GitHub Pages).
+
+**Production** is configured but **not deployed** (`firebase.json`, `.firebaserc`): Firebase Hosting, a second
+site in the app's project `sybil-digital-learning-91744`, hosting target `homepage` → site
+`sybil-digital-learning-www`. Before the first deploy (operator, with access to that project):
+
+1. Create the site once: `npx firebase-tools hosting:sites:create sybil-digital-learning-www --project production`
+   (or pick another free site id and change it in `.firebaserc`).
+2. Fill the production SDL product ids in `src/config/environments.ts`.
+3. Deploy: `npx firebase-tools deploy --only hosting:homepage --project production`. The predeploy step runs
+   `npm run build:prod`. The site is then reachable at `https://sybil-digital-learning-www.web.app` for review;
+   sybildigitallearning.com keeps serving WordPress until the domain is connected (go-live, DNS at Namecheap).

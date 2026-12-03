@@ -1,8 +1,8 @@
 /**
  * Google Tag Manager loader for the public website, and the "exactly one analytics path" rule.
  *
- * Activation: dormant unless `PUBLIC_GTM_CONTAINER_ID` holds a valid container id (`GTM-XXXXXXX`) at build time.
- * Never on preview builds. Even when configured, gtm.js is requested ONLY after the visitor accepts analytics
+ * Activation: dormant unless this build's environment (src/config/environments.ts) holds a valid container id
+ * (`GTM-XXXXXXX`); today only production does. Even when configured, gtm.js is requested ONLY after the visitor accepts analytics
  * cookies (consent.ts); there is deliberately no `<noscript>` iframe, since a visitor without JavaScript can never
  * see the banner or accept.
  *
@@ -30,11 +30,9 @@ export function parseContainerId(value: unknown): string | null {
 export type AnalyticsSetup = { provider: "gtm"; id: string } | { provider: "ga4"; id: string } | null;
 
 /**
- * PURE: which single analytics path this build uses. GTM wins over direct GA4; preview builds get none;
- * invalid ids count as unset.
+ * PURE: which single analytics path this build uses. GTM wins over direct GA4; invalid ids count as unset.
  */
-export function resolveAnalytics({ gtmId, gaId, preview }: { gtmId: unknown; gaId: unknown; preview: boolean }): AnalyticsSetup {
-  if (preview) return null;
+export function resolveAnalytics({ gtmId, gaId }: { gtmId: unknown; gaId: unknown }): AnalyticsSetup {
   const gtm = parseContainerId(gtmId);
   if (gtm) return { provider: "gtm", id: gtm };
   const ga = parseMeasurementId(gaId);

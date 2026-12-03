@@ -1,9 +1,8 @@
 # GTM activation checklist (public website)
 
-The Google Tag Manager loader ships **dormant**. It is activated by setting
-`PUBLIC_GTM_CONTAINER_ID=GTM-N5B8B2ZC` (the PM's container) in the environment of the **production** build
-and redeploying. With the variable unset, empty or invalid, no cookie card renders and no Google code exists
-in the page.
+The PM's container `GTM-N5B8B2ZC` is configured for the **production** environment only
+(`src/config/environments.ts`). It goes live with the first production deploy (README › Deploy). Staging
+(GitHub Pages) never loads it: it uses SDL staging's own GA4 property `G-G9FPSML9BH` behind the same card.
 
 Code: `src/lib/analytics/gtm.ts` (loader + the "only one path" rule), `consent.ts` (stored choice, banner
 copy, policy), `controller.ts` (page flow), all unit-tested by `npm test`; `src/components/Analytics.astro`
@@ -20,11 +19,11 @@ copy, policy), `controller.ts` (page flow), all unit-tested by `npm test`; `src/
   consent is denied on that page, removes the `_ga*` cookies, and nothing loads from the next page on.
 - **No `<noscript>` iframe.** Google's standard snippet includes one. It is deliberately left out: it runs for
   visitors without JavaScript, who cannot see the card or accept, so it would track without consent.
-- **Exactly one analytics path.** When `PUBLIC_GTM_CONTAINER_ID` is set, the direct GA4 path
-  (`PUBLIC_GA_MEASUREMENT_ID`) does **not** load, even if it is also set: the container already carries the
+- **Exactly one analytics path.** When an environment has a container id, the direct GA4 path
+  does **not** load, even if a GA4 id is also set: the container already carries the
   GA4 tag (`G-J8BGPNBPW3`), and loading both would count every visit twice (this is what the old WordPress
-  site does). Leave `PUBLIC_GA_MEASUREMENT_ID` unset when GTM is on.
-- **Never on preview builds** (the GitHub Pages review copy).
+  site does). Production therefore has no direct GA4 id.
+- **Never on staging.** The staging build is checked to contain no production container or property id.
 
 ## Consent policy: option A (current) vs option B
 
@@ -66,7 +65,7 @@ requires updating the card's wording (and `CONSENT_POLICY`) first, so visitors a
 - [ ] Privacy policy (`src/pages/privacy-policy.md`, client's legal text): it refers to a "Cookie Notice"
       the site does not have, and says consent is withdrawn by contacting the company; it does not mention
       the Cookie settings link. Client to review.
-- [ ] Set `PUBLIC_GTM_CONTAINER_ID` **only** for the production build of `sybildigitallearning.com`.
+- [ ] Production deploy via `npm run build:prod` (Firebase predeploy), never a hand-run `astro build`.
 - [ ] If the production host sends a Content-Security-Policy, allow `script-src https://www.googletagmanager.com`
       (plus the in-page module script's hash), and `connect-src` / `img-src` for
       `https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com`.
