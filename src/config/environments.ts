@@ -31,6 +31,12 @@ export interface SiteEnvironment {
    * the product's "Ask about enrollment" route.
    */
   storefrontIds: StorefrontIds;
+  /**
+   * Whether this environment's SDL catalog sells the Quiz App (= Core Physics Practice Questions). When true, the
+   * question bank's buy button opens /catalog?addon=quiz-app (the catalog scrolls to the Quiz App offer); when false
+   * it keeps "Ask about enrollment".
+   */
+  quizAppInCatalog: boolean;
 }
 
 /** The products that can carry an SDL id. Both environments must list exactly these. */
@@ -67,6 +73,7 @@ export const ENVIRONMENTS: Record<SiteEnvName, SiteEnvironment> = {
       "mri-basic-physics": "llms-course-270172",
       "radiology-physics-course-bundle": "radiology-physics-course-bundle",
     },
+    quizAppInCatalog: true,
   },
   production: {
     name: "production",
@@ -76,6 +83,8 @@ export const ENVIRONMENTS: Record<SiteEnvName, SiteEnvironment> = {
     analytics: { gtmContainerId: "GTM-N5B8B2ZC", gaMeasurementId: null },
     // TODO(go-live): fill from SDL production Admin › Catalog.
     storefrontIds: emptyIds(),
+    // TODO(go-live): true once the production SDL catalog sells the Quiz App (after SDL's RC3 production release).
+    quizAppInCatalog: false,
   },
 };
 

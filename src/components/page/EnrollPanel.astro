@@ -3,7 +3,7 @@
 // verified checkout shows the real price and access term; otherwise the
 // honest inquiry route. Never an invented price or term.
 import type { Product } from "../../content/courses";
-import { enrollInquiryHref, productLabel, sdlStorefrontHref } from "../../content/courses";
+import { enrollInquiryHref, productLabel, sdlStorefrontHref, storefrontLabel } from "../../content/courses";
 import { links } from "../../content/homepage";
 
 interface Props {
@@ -28,8 +28,11 @@ const storefront = sdlStorefrontHref(product);
     </>
   ) : storefront ? (
     <>
-      <p class="enroll-note">See the current price and buy in the SDL course catalog. You'll sign in or create an account before you pay.</p>
-      <a href={storefront} class="btn btn-primary enroll-btn">{product.kind === "bundle" ? "Buy this bundle" : "Buy this course"}</a>
+      <p class="enroll-note">
+        {product.kind === "bank" && "Core Physics Practice Questions is sold as the Quiz App. "}
+        See the current price and buy in the SDL course catalog. You'll sign in or create an account before you pay.
+      </p>
+      <a href={storefront} class="btn btn-primary enroll-btn">{storefrontLabel(product)}</a>
       <p class="enroll-foot">Questions first? <a class="text-link" href={enrollInquiryHref(product)}>Ask about enrollment</a></p>
     </>
   ) : (

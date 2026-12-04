@@ -41,5 +41,6 @@ test("both environments list the same products, with empty or well-formed SDL id
       assert.ok(id === "" || /^[A-Za-z0-9_-]{1,128}$/.test(id), `${env.name} ${slug}: ${id}`);
     }
     assert.match(env.appUrl, /^https:\/\/[a-z0-9.-]+$/);
+    assert.equal(typeof env.quizAppInCatalog, "boolean", env.name);
   }
 });
