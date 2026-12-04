@@ -54,20 +54,22 @@ const faq = [
     </section>
 
     <section class="sub-section" aria-labelledby="h-together">
-      <div class="rv">
-        <h2 class="section-title" id="h-together">Coursework and live teaching, working together.</h2>
-        <p class="section-lede">
-          Residents study on demand and take part in scheduled teaching sessions. Recordings support review, while Program Administrators can follow progress and export reports.
-        </p>
-        <ul class="caps mt-7" role="list">
-          {capabilities.map((c) => <li class="tag-mono">{c}</li>)}
-        </ul>
+      <div class="grid grid-cols-1 items-center gap-10 md:grid-cols-2 md:gap-14">
+        <div class="rv">
+          <h2 class="section-title" id="h-together">Coursework and live teaching, working together.</h2>
+          <p class="section-lede">
+            Residents study on demand and take part in scheduled teaching sessions. Recordings support review, while Program Administrators can follow progress and export reports.
+          </p>
+          <ul class="caps mt-7" role="list">
+            {capabilities.map((c) => <li class="tag-mono">{c}</li>)}
+          </ul>
+        </div>
+        <!-- A close-up of the real Program Administrator Dashboard (example data). -->
+        <figure class="rv rv-d1 report">
+          <ProgramReportPreview />
+          <figcaption class="tag-mono mt-3">The Program Administrator view in Sybil. Example data, not real residents.</figcaption>
+        </figure>
       </div>
-      <!-- Full width, below the text: a miniature of the real Program Administrator Dashboard (example data). -->
-      <figure class="rv rv-d1 report mt-10">
-        <ProgramReportPreview />
-        <figcaption class="tag-mono mt-3">The Program Administrator view in Sybil. Example data, not real residents.</figcaption>
-      </figure>
     </section>
 
     <section class="sub-section" aria-labelledby="h-steps">
