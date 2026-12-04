@@ -3,7 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import FeatureCards from "../components/page/FeatureCards.astro";
 import PageHero from "../components/page/PageHero.astro";
 import Faq from "../components/page/Faq.astro";
-import ToolVignette from "../components/ToolVignette.astro";
+import ProgramReportPreview from "../components/page/ProgramReportPreview.astro";
 import { links } from "../content/homepage";
 
 const values = [
@@ -54,23 +54,20 @@ const faq = [
     </section>
 
     <section class="sub-section" aria-labelledby="h-together">
-      <div class="grid grid-cols-1 items-center gap-10 md:grid-cols-2 md:gap-14">
-        <div class="rv">
-          <h2 class="section-title" id="h-together">Coursework and live teaching, working together.</h2>
-          <p class="section-lede">
-            Residents study on demand and take part in scheduled teaching sessions. Recordings support review, while Program Administrators can follow progress and export reports.
-          </p>
-          <ul class="caps mt-7" role="list">
-            {capabilities.map((c) => <li class="tag-mono">{c}</li>)}
-          </ul>
-        </div>
-        <figure class="rv rv-d1 m-0">
-          <div class="illus">
-            <ToolVignette kind="progress" />
-          </div>
-          <figcaption class="tag-mono mt-3">Illustration of program reporting. Not real resident data.</figcaption>
-        </figure>
+      <div class="rv">
+        <h2 class="section-title" id="h-together">Coursework and live teaching, working together.</h2>
+        <p class="section-lede">
+          Residents study on demand and take part in scheduled teaching sessions. Recordings support review, while Program Administrators can follow progress and export reports.
+        </p>
+        <ul class="caps mt-7" role="list">
+          {capabilities.map((c) => <li class="tag-mono">{c}</li>)}
+        </ul>
       </div>
+      <!-- Full width, below the text: a miniature of the real Program Administrator Dashboard (example data). -->
+      <figure class="rv rv-d1 report mt-10">
+        <ProgramReportPreview />
+        <figcaption class="tag-mono mt-3">The Program Administrator view in Sybil. Example data, not real residents.</figcaption>
+      </figure>
     </section>
 
     <section class="sub-section" aria-labelledby="h-steps">
@@ -97,7 +94,7 @@ const faq = [
   .caps { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-inline: 0; margin-bottom: 0; padding: 0; list-style: none; }
   .caps li { border: 1px solid var(--border); padding: 0.35rem 0.7rem; color: var(--text); }
 
-  .illus { border: 1px solid var(--border); background: var(--surface); }
+  .report { margin-inline: 0; margin-bottom: 0; }
 
   .steps { list-style: none; margin-inline: 0; margin-bottom: 0; padding: 0; display: grid; gap: 2rem; }
   @media (min-width: 768px) { .steps { grid-template-columns: repeat(3, 1fr); } }

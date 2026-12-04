@@ -1,0 +1,200 @@
+---
+// A miniature of Sybil's Program Administrator Dashboard for /program-directors (PM feedback, Option B, 2026-12-04):
+// the sidebar, the Students table with its filters and the Export menu open, and the Cohort Summary tiles. It follows
+// the real SDL screen's layout and columns, drawn in this site's colours.
+//
+// Every name, email and number is invented (example.edu). Never copy real student data here.
+//
+// The dashboard is drawn at least 1000px wide. On narrower screens a small script scales it down to fit; without
+// JavaScript it keeps its size and scrolls sideways inside its own box, so the page itself never scrolls sideways.
+const students = [
+  { name: "Alex Moreno", email: "alex.moreno@example.edu", until: "06/30/2027", progress: 75, done: "3/4", pace: "on", due: "5/5 due done", grad: 2027, last: "11/28/2026" },
+  { name: "Priya Shah", email: "priya.shah@example.edu", until: "06/30/2027", progress: 100, done: "4/4", pace: "on", due: "5/5 due done", grad: 2027, last: "12/01/2026" },
+  { name: "Daniel Okafor", email: "daniel.okafor@example.edu", until: "06/30/2028", progress: 50, done: "2/4", pace: "on", due: "3/3 due done", grad: 2028, last: "11/30/2026" },
+  { name: "Emma Larsen", email: "emma.larsen@example.edu", until: "06/30/2027", progress: 25, done: "1/4", pace: "behind", due: "2/5 due done", grad: 2027, last: "11/12/2026" },
+  { name: "Lucas Ferreira", email: "lucas.ferreira@example.edu", until: "06/30/2028", progress: 50, done: "2/4", pace: "on", due: "3/3 due done", grad: 2028, last: "12/02/2026" },
+];
+const nav = ["Dashboard", "Students", "Cohort Summary", "Announcements", "Live Classes"];
+const tiles = [
+  { label: "Total students", value: "12" },
+  { label: "Active access", value: "12" },
+  { label: "Avg. progress", value: "68%" },
+];
+---
+
+<div
+  class="rp-fit"
+  data-rp-fit
+  role="img"
+  aria-label="Example of Sybil's Program Administrator Dashboard: a table of residents with course progress, schedule pace and last activity, an Export menu with CSV, PDF and Excel reports, and cohort summary figures."
+>
+  <div class="rp-app" aria-hidden="true">
+    <aside class="rp-side">
+      <div class="rp-brand">SYBIL</div>
+      <div class="rp-role">Program Admin</div>
+      {nav.map((item, i) => <div class:list={["rp-nav", { "is-on": i === 0 }]}>{item}</div>)}
+    </aside>
+    <div class="rp-main">
+      <div>
+        <p class="rp-title">Program Administrator Dashboard</p>
+        <p class="rp-sub">See how students in your program are doing.</p>
+      </div>
+
+      <div class="rp-card">
+        <p class="rp-ctitle">Students</p>
+        <p class="rp-csub">Students across your program.</p>
+        <div class="rp-filters">
+          <span class="rp-f rp-search">Search by name or email…</span>
+          <span class="rp-f">All access</span>
+          <span class="rp-f">All completion</span>
+          <span class="rp-export">Export ▾</span>
+          <div class="rp-menu">
+            <p>Student Summary · one row per student</p>
+            <div>CSV · PDF · Excel</div>
+            <hr />
+            <p>Course Detail · one row per student and course</p>
+            <div>CSV · PDF · Excel</div>
+            <hr />
+            <div>Live class attendance…</div>
+          </div>
+        </div>
+        <table class="rp-t">
+          <colgroup>
+            <col class="c-st" /><col class="c-pr" /><col class="c-ac" /><col class="c-pg" /><col class="c-pa" /><col class="c-gy" /><col class="c-la" /><col class="c-vw" />
+          </colgroup>
+          <thead>
+            <tr><th>Student</th><th>Program</th><th>Access</th><th>Progress</th><th>Pace</th><th>Grad</th><th>Last activity</th><th></th></tr>
+          </thead>
+          <tbody>
+            {students.map((s) => (
+              <tr>
+                <td><b>{s.name}</b><span class="rp-sm">{s.email}</span></td>
+                <td>Radiology</td>
+                <td><span class="rp-badge is-ok">Active</span><span class="rp-sm">Until {s.until}</span></td>
+                <td><span class="rp-bar"><i style={`--p:${s.progress}%`}></i>{s.progress}% · {s.done}</span></td>
+                <td>
+                  <span class:list={["rp-badge", s.pace === "on" ? "is-ok" : "is-behind"]}>{s.pace === "on" ? "On track" : "Behind"}</span>
+                  <span class="rp-sm">{s.due}</span>
+                </td>
+                <td>{s.grad}</td>
+                <td>{s.last}</td>
+                <td class="rp-view">View ›</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="rp-card">
+        <p class="rp-ctitle">Cohort Summary</p>
+        <p class="rp-csub">Across your program.</p>
+        <div class="rp-tiles">
+          {tiles.map((t) => <div class="rp-tile"><span>{t.label}</span><b>{t.value}</b></div>)}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Scale the 1000px-wide dashboard down to its box, and let it stretch to fill a wider box.
+  const BASE = 1000;
+  const boxes = Array.from(document.querySelectorAll<HTMLElement>("[data-rp-fit]"));
+  const fit = () => {
+    for (const box of boxes) {
+      const app = box.firstElementChild as HTMLElement | null;
+      if (!app) continue;
+      const width = box.clientWidth;
+      const k = Math.min(1, width / BASE);
+      app.style.width = `${Math.max(BASE, width)}px`;
+      app.style.transform = `scale(${k})`;
+      box.style.height = `${app.offsetHeight * k}px`;
+    }
+  };
+  if (boxes.length && "ResizeObserver" in window) {
+    for (const box of boxes) box.classList.add("is-scaled");
+    const resizeObserver = new ResizeObserver(fit);
+    for (const box of boxes) resizeObserver.observe(box);
+    fit();
+  }
+</script>
+
+<style>
+  .rp-fit {
+    --rp-soft: #e6f0f3;
+    --rp-ok: #1f7a4d;
+    --rp-okbg: #e3f3ea;
+    --rp-warn: #9a5b00;
+    --rp-warnbg: #fbefdc;
+    overflow-x: auto;
+    font-family: var(--font-body);
+    color: var(--text);
+  }
+  :global(:root.dark) .rp-fit {
+    --rp-soft: #0d3352;
+    --rp-ok: #6fd39f;
+    --rp-okbg: #0f3b2a;
+    --rp-warn: #f0b35a;
+    --rp-warnbg: #3b2a0f;
+  }
+  .rp-fit.is-scaled { position: relative; overflow: hidden; }
+  .rp-fit.is-scaled .rp-app { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+
+  .rp-app {
+    width: 1000px;
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .rp-side { background: var(--surface); border-right: 1px solid var(--border); padding: 14px 10px; display: flex; flex-direction: column; gap: 3px; }
+  .rp-brand { font: 700 15px var(--font-display); letter-spacing: 0.02em; margin: 0 6px 10px; }
+  .rp-role { border: 1px solid var(--border); border-radius: 7px; padding: 5px 8px; margin-bottom: 8px; color: var(--text-muted); }
+  .rp-nav { padding: 6px 8px; border-radius: 7px; color: var(--text-muted); }
+  .rp-nav.is-on { background: var(--rp-soft); color: var(--accent); font-weight: 600; }
+
+  .rp-main { padding: 16px 18px; display: grid; gap: 12px; min-width: 0; }
+  .rp-title { margin: 0; font: 700 17px var(--font-display); }
+  .rp-sub { margin: 2px 0 0; color: var(--text-muted); }
+  .rp-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; min-width: 0; }
+  .rp-ctitle { margin: 0; font: 600 13px var(--font-display); }
+  .rp-csub { margin: 1px 0 10px; color: var(--text-muted); font-size: 11px; }
+
+  .rp-filters { position: relative; display: flex; gap: 6px; align-items: center; margin-bottom: 10px; }
+  .rp-f { border: 1px solid var(--border); border-radius: 7px; padding: 5px 8px; color: var(--text-muted); white-space: nowrap; }
+  .rp-search { flex: 1; }
+  .rp-export { margin-left: auto; border: 1px solid var(--border); border-radius: 7px; padding: 5px 10px; font-weight: 600; white-space: nowrap; }
+  .rp-menu {
+    position: absolute; right: 0; top: 32px; z-index: 1; width: 220px; padding: 6px 0;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 9px; box-shadow: 0 12px 28px rgb(2 20 43 / 0.18);
+  }
+  .rp-menu p { margin: 0; padding: 5px 12px; font-size: 10.5px; color: var(--text-muted); }
+  .rp-menu div { padding: 5px 12px; }
+  .rp-menu hr { border: 0; border-top: 1px solid var(--border); margin: 4px 0; }
+
+  .rp-t { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; font-size: 11.5px; }
+  .rp-t col.c-st { width: 22%; } .rp-t col.c-pr { width: 11%; } .rp-t col.c-ac { width: 14%; } .rp-t col.c-pg { width: 16%; }
+  .rp-t col.c-pa { width: 14%; } .rp-t col.c-gy { width: 7%; } .rp-t col.c-la { width: 10%; } .rp-t col.c-vw { width: 6%; }
+  .rp-t th {
+    background: var(--rp-soft); color: var(--text-muted); font: 600 10px var(--font-body); letter-spacing: 0.04em; text-transform: uppercase;
+    padding: 8px 10px; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .rp-t td { border-top: 1px solid var(--border); padding: 8px 10px; vertical-align: middle; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rp-sm { display: block; font-size: 10.5px; color: var(--text-muted); }
+  .rp-badge { display: inline-block; font-size: 10.5px; font-weight: 600; border-radius: 999px; padding: 1px 7px; }
+  .rp-badge.is-ok { color: var(--rp-ok); background: var(--rp-okbg); }
+  .rp-badge.is-behind { color: var(--rp-warn); background: var(--rp-warnbg); }
+  .rp-bar { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .rp-bar i { display: block; width: 60px; height: 5px; border-radius: 3px; background: var(--rp-soft); overflow: hidden; }
+  .rp-bar i::after { content: ""; display: block; height: 100%; width: var(--p); background: var(--accent); }
+  .rp-view { color: var(--accent); font-weight: 600; }
+
+  .rp-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .rp-tile { background: var(--rp-soft); border-radius: 8px; padding: 9px 11px; }
+  .rp-tile span { color: var(--text-muted); font-size: 11px; }
+  .rp-tile b { display: block; font: 700 18px var(--font-display); }
+</style>
