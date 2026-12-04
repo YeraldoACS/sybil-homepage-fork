@@ -278,7 +278,7 @@ export const enrollInquiryHref = (p: Pick<Product, "slug">) =>
 //   /catalog?bundle=<SDL bundle id>   (the bundle view with "Add bundle to cart")
 // The ids live per environment in src/config/environments.ts (staging and production SDL ids differ). An empty id
 // keeps the existing inquiry route, so nothing changes for a product until its id is set. The question bank is sold
-// as the Quiz App add-on inside the SDL cart (no deep link), so it keeps the inquiry route.
+// as the Quiz App in the SDL catalog (`?addon=quiz-app`) where the environment sells it (quizAppInCatalog).
 export const sdlStorefrontIds: Record<string, string> = siteEnv.storefrontIds;
 
 const SDL_ID = /^[A-Za-z0-9_-]{1,128}$/;
@@ -290,11 +290,22 @@ export function sdlCourseId(p: Pick<Product, "slug" | "kind">): string | null {
   return SDL_ID.test(id) ? id : null;
 }
 
-/** The SDL storefront link for a product, or null when it has no (valid) SDL id → keep the inquiry route. */
+/** SDL's catalog id for the Quiz App offer (`/catalog?addon=quiz-app` scrolls to it). */
+const QUIZ_APP_ADDON = "quiz-app";
+
+/**
+ * The SDL storefront link for a product, or null → keep the inquiry route. Courses and the bundle need a (valid)
+ * SDL id; the question bank is the Quiz App, sold in the SDL catalog when the environment says so.
+ */
 export function sdlStorefrontHref(p: Pick<Product, "slug" | "kind">): string | null {
-  if (p.kind === "bank") return null;
+  if (p.kind === "bank") return siteEnv.quizAppInCatalog ? `${site.appUrl}/catalog?addon=${QUIZ_APP_ADDON}` : null;
   const id = (sdlStorefrontIds[p.slug] ?? "").trim();
   if (!SDL_ID.test(id)) return null;
   const param = p.kind === "bundle" ? "bundle" : "course";
   return `${site.appUrl}/catalog?${param}=${encodeURIComponent(id)}`;
+}
+
+/** The buy button's label for a product sold in the SDL catalog. */
+export function storefrontLabel(p: Pick<Product, "kind">): string {
+  return p.kind === "bundle" ? "Buy this bundle" : p.kind === "bank" ? "Buy the Quiz App" : "Buy this course";
 }

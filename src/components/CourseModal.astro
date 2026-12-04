@@ -4,7 +4,7 @@
 // The product page is the permanent home; this links to it.
 import CourseVignette from "./CourseVignette.astro";
 import type { Course, QuestionBank } from "../content/courses";
-import { enrollInquiryHref, productHref, productLabel, sdlStorefrontHref } from "../content/courses";
+import { enrollInquiryHref, productHref, productLabel, sdlStorefrontHref, storefrontLabel } from "../content/courses";
 import { instructors } from "../content/team";
 
 interface Props {
@@ -57,7 +57,7 @@ const taught = isCourse ? course.instructors.map((id) => instructors[id].name) :
       <a href={productHref(course)} class="btn btn-primary">{isCourse ? "View course" : "View details"}</a>
       {/* SDL storefront when the product has an SDL id; otherwise the inquiry route (Access & Commerce). */}
       {sdlStorefrontHref(course) ? (
-        <a href={sdlStorefrontHref(course)!} class="btn btn-ghost">Buy this course</a>
+        <a href={sdlStorefrontHref(course)!} class="btn btn-ghost">{storefrontLabel(course)}</a>
       ) : (
         <a href={enrollInquiryHref(course)} class="btn btn-ghost">Ask about enrollment</a>
       )}
